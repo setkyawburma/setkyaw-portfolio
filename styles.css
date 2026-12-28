@@ -444,6 +444,9 @@ button:focus-visible {
 }
 
 .archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: clamp(14px, 1.05vw, 15.5px);
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -451,6 +454,13 @@ button:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+.arrow-icon {
+  width: 0.78em;
+  height: 0.78em;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 /* --------------------------------------------------------------------------
