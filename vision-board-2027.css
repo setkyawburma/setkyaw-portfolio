@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Set Kyaw — Vision Board 2027 (Responsive Adaptation of Figma Refined v2)
+   Tokens: #eaeaea canvas, #ffffff board, #f7f6f3 surface, #e5e5e5 hairline,
+           #1a1a1a ink, #6b6b6b muted, #1e2554 midnight, #dc3e2b coral
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #eaeaea;
+  --bg-board: #ffffff;
+  --bg-surface: #f7f6f3;
+  --border-hairline: #e5e5e5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-inverse: #ffffff;
+  --accent-midnight: #1e2554;
+  --accent-coral: #dc3e2b;
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 6px;
+  --radius-inner: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Outer Canvas & White Poster Board
+   -------------------------------------------------------------------------- */
+.vb-canvas {
+  min-height: 100vh;
+  padding: clamp(12px, 3.2vw, 56px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.vb-board {
+  width: 100%;
+  max-width: 1792px;
+  background-color: var(--bg-board);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.vb-hero {
+  min-height: clamp(230px, 26vw, 440px);
+  padding: clamp(18px, 1.8vw, 28px) clamp(18px, 2vw, 32px) clamp(28px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vb-meta-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: clamp(13px, 1vw, 17px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.vb-home-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.vb-home-link:hover {
+  opacity: 0.55;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vb-home-link:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.vb-title-stack {
+  padding: clamp(20px, 3vw, 36px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.1vw, 16px);
+  text-align: center;
+}
+
+.vb-title {
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 7.6vw, 138px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.vb-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 1.05vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+
+.vb-optical-spacer {
+  height: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   4 Pillars Grid (Desktop 4-col -> Tablet 2-col -> Mobile 1-col)
+   -------------------------------------------------------------------------- */
+.vb-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vb-pillar {
+  padding: clamp(18px, 1.6vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.3vw, 22px);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.vb-pillar:last-child {
+  border-right: 0;
+}
+
+.vb-pillar-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.1vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* Two-Rail Collage Inside Each Pillar */
+.vb-rails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 0.9vw, 15px);
+  align-items: stretch;
+}
+
+.vb-rail {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 0.9vw, 15px);
+  min-width: 0;
+}
+
+/* Exact Proportional Card Heights from Figma (188px rail width baseline) */
+.vb-h-220 { aspect-ratio: 188 / 220; }
+.vb-h-300 { aspect-ratio: 188 / 300; }
+.vb-h-199 { aspect-ratio: 188 / 199; }
+.vb-h-288 { aspect-ratio: 188 / 288; }
+.vb-h-84  { aspect-ratio: 188 / 84; }
+.vb-h-347 { aspect-ratio: 188 / 347; }
+.vb-h-268 { aspect-ratio: 188 / 268; }
+.vb-h-116 { aspect-ratio: 188 / 116; }
+.vb-h-335 { aspect-ratio: 188 / 335; }
+.vb-h-176 { aspect-ratio: 188 / 176; }
+.vb-h-275 { aspect-ratio: 188 / 275; }
+.vb-h-330 { aspect-ratio: 188 / 330; }
+.vb-h-169 { aspect-ratio: 188 / 169; }
+.vb-h-166 { aspect-ratio: 188 / 166; }
+.vb-h-265 { aspect-ratio: 188 / 265; }
+
+/* --------------------------------------------------------------------------
+   Card & Photo Surfaces
+   -------------------------------------------------------------------------- */
+.vb-photo {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.vb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vb-card {
+  width: 100%;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 0.9vw, 16px);
+  text-align: center;
+}
+
+.vb-card--surface {
+  background-color: var(--bg-surface);
+}
+
+.vb-card--outline {
+  background-color: var(--bg-board);
+  border: 1px solid var(--border-hairline);
+}
+
+.vb-card--midnight {
+  background-color: var(--accent-midnight);
+  color: var(--text-inverse);
+}
+
+.vb-card--coral {
+  background-color: var(--accent-coral);
+  color: var(--text-inverse);
+}
+
+.vb-stack-8 {
+  gap: 8px;
+}
+
+.vb-stack-10 {
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Typography Inside Cards (Fluidly Scaled to Rail Width)
+   -------------------------------------------------------------------------- */
+.vb-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.vb-serif--italic {
+  font-style: italic;
+}
+
+.vb-card--midnight .vb-serif,
+.vb-card--coral .vb-serif {
+  color: var(--text-inverse);
+}
+
+.vb-mono {
+  font-family: var(--font-mono);
+  font-size: clamp(7.5px, 0.55vw, 9.5px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.vb-mono--tight {
+  letter-spacing: 0.06em;
+}
+
+.vb-mono--inverse {
+  color: var(--text-inverse);
+  letter-spacing: 0.12em;
+}
+
+.vb-mono--left {
+  text-align: left;
+  letter-spacing: 0.08em;
+}
+
+/* Specific Editorial Quote Sizes */
+.vb-quote-work {
+  font-size: clamp(20px, 1.75vw, 31px);
+  line-height: 1.06;
+}
+
+.vb-quote-ship {
+  font-size: clamp(19px, 1.55vw, 28px);
+  line-height: 1;
+}
+
+.vb-list-mind {
+  font-size: clamp(17px, 1.4vw, 25px);
+  line-height: 1.12;
+}
+
+.vb-run-text {
+  font-size: clamp(28px, 2.4vw, 44px);
+  line-height: 0.92;
+}
+
+.vb-list-wealth {
+  font-size: clamp(18px, 1.55vw, 28px);
+  line-height: 1.12;
+}
+
+.vb-adventure-text {
+  font-size: clamp(22px, 1.9vw, 34px);
+  line-height: 1.05;
+}
+
+.vb-list-selfcare {
+  font-size: clamp(18px, 1.5vw, 27px);
+  line-height: 1.12;
+}
+
+/* --------------------------------------------------------------------------
+   Specialized Cards
+   -------------------------------------------------------------------------- */
+.vb-build-ship {
+  gap: clamp(12px, 1vw, 18px);
+}
+
+.vb-claude-wrap {
+  width: 72%;
+  max-width: 128px;
+}
+
+.vb-claude-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Design Tools Card */
+.vb-tools-card {
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.vb-icons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 0.9vw, 16px);
+}
+
+.vb-tool-icon {
+  width: clamp(22px, 1.7vw, 30px);
+  height: clamp(22px, 1.7vw, 30px);
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.vb-tool-icon--figma {
+  width: auto;
+  border-radius: 0;
+}
+
+/* Framed Photo Cards (Tech Event & Meditation/Reading) */
+.vb-framed-photo {
+  padding: 10px 10px 12px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.vb-framed-photo--dual {
+  gap: 8px;
+}
+
+.vb-framed-img {
+  width: 100%;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.vb-framed-img--tall {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.vb-framed-img--half {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.vb-framed-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Coffee Ritual Card */
+.vb-coffee-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+}
+
+.vb-coffee-photo {
+  width: 38%;
+  height: 100%;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vb-coffee-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vb-coffee-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vb-coffee-title {
+  font-size: clamp(18px, 1.45vw, 26px);
+  line-height: 0.98;
+}
+
+/* Product Cards (New Phone & Robotics) */
+.vb-product-card {
+  gap: 8px;
+  padding: 12px;
+}
+
+.vb-robotics-card {
+  gap: 8px;
+  padding: 12px;
+}
+
+.vb-product-img {
+  width: 84%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: multiply;
+}
+
+.vb-product-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.vb-product-label {
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.1;
+}
+
+/* Learn Spanish Flag Card */
+.vb-flag-card {
+  gap: 12px;
+}
+
+.vb-flag-wrap {
+  width: 66%;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vb-flag-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .vb-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vb-pillar {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .vb-pillar:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .vb-pillar:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .vb-quote-work { font-size: clamp(22px, 3vw, 31px); }
+  .vb-quote-ship { font-size: clamp(20px, 2.7vw, 28px); }
+  .vb-list-mind  { font-size: clamp(19px, 2.4vw, 25px); }
+  .vb-run-text   { font-size: clamp(32px, 4vw, 44px); }
+  .vb-list-wealth { font-size: clamp(21px, 2.7vw, 28px); }
+  .vb-adventure-text { font-size: clamp(24px, 3.2vw, 34px); }
+  .vb-list-selfcare { font-size: clamp(20px, 2.6vw, 27px); }
+  .vb-coffee-title { font-size: clamp(20px, 2.5vw, 26px); }
+  .vb-product-label { font-size: clamp(18px, 2.2vw, 22px); }
+  .vb-mono { font-size: 9px; }
+}
+
+@media (max-width: 680px) {
+  .vb-canvas {
+    padding: 10px;
+  }
+
+  .vb-hero {
+    min-height: 190px;
+    padding: 16px 16px 24px;
+  }
+
+  .vb-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .vb-pillar {
+    padding: 20px 14px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .vb-pillar:last-child {
+    border-bottom: 0;
+  }
+
+  .vb-rails {
+    gap: 10px;
+  }
+
+  .vb-rail {
+    gap: 10px;
+  }
+
+  .vb-quote-work { font-size: clamp(20px, 5.8vw, 28px); }
+  .vb-quote-ship { font-size: clamp(19px, 5.2vw, 26px); }
+  .vb-list-mind  { font-size: clamp(17px, 4.7vw, 23px); }
+  .vb-run-text   { font-size: clamp(30px, 8.2vw, 42px); }
+  .vb-list-wealth { font-size: clamp(19px, 5.3vw, 26px); }
+  .vb-adventure-text { font-size: clamp(22px, 6.2vw, 32px); }
+  .vb-list-selfcare { font-size: clamp(18px, 5vw, 25px); }
+  .vb-coffee-title { font-size: clamp(17px, 4.8vw, 24px); }
+  .vb-product-label { font-size: clamp(16px, 4.4vw, 20px); }
+  .vb-mono { font-size: 8px; }
+}
