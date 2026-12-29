@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "include": [
+    "/vision-board",
+    "/vision-board/*",
+    "/assets/vision-2027/*"
+  ],
+  "exclude": []
+}
